@@ -1,0 +1,444 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans,sans-serif);font-size:13px;color:var(--color-text-primary);background:transparent}
+#app{padding:8px}
+#searchbox{width:100%;padding:7px 10px;border-radius:6px;border:1px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:12px;margin-bottom:8px}
+#navrow{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.nb{padding:5px 9px;border-radius:6px;border:1px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer;font-size:11px;font-weight:400}
+.nb.on{background:var(--color-background-info,#dbeafe);color:var(--color-text-info,#1e40af);border-color:var(--color-border-info,#93c5fd);font-weight:500}
+.pane{display:none}
+.pane.on{display:block}
+.stitle{font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid var(--color-border-tertiary)}
+.g{display:grid;gap:5px;margin-bottom:10px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:1fr 1fr 1fr}
+.g4{grid-template-columns:1fr 1fr 1fr 1fr}
+.g5{grid-template-columns:1fr 1fr 1fr 1fr 1fr}
+.c{border-radius:7px;border:1px solid var(--color-border-tertiary);padding:7px 9px;cursor:pointer}
+.c:hover{border-color:var(--color-border-secondary)}
+.c h4{font-size:11px;font-weight:500;margin-bottom:2px}
+.c .nm{font-size:11px;color:var(--color-text-secondary);font-weight:500}
+.c .sb{font-size:10px;color:var(--color-text-tertiary)}
+.c.bl{border-left:3px solid #378ADD;background:#f0f7ff}
+.c.pu{border-left:3px solid #534AB7;background:#f3f2ff}
+.c.gr{border-left:3px solid #3B6D11;background:#f0f7e8}
+.c.am{border-left:3px solid #854F0B;background:#fdf6e8}
+.c.re{border-left:3px solid #A32D2D;background:#fff0f0}
+.c.te{border-left:3px solid #0F6E56;background:#e8f7f2}
+.c.co{border-left:3px solid #993C1D;background:#fdf0e8}
+.c.gy{border-left:3px solid #5F5E5A;background:#f5f4f0}
+.gl{font-size:10px;font-weight:500;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.4px;margin:8px 0 5px}
+.pb{border:1px solid var(--color-border-tertiary);border-radius:7px;padding:8px;margin-bottom:7px;background:var(--color-background-secondary)}
+.pb h3{font-size:11px;font-weight:500;margin-bottom:5px}
+.zl{display:flex;flex-wrap:wrap;gap:3px}
+.zt{font-size:10px;padding:2px 7px;border-radius:10px;border:1px solid var(--color-border-tertiary);background:var(--color-background-tertiary);color:var(--color-text-secondary);cursor:pointer}
+.zt:hover{background:#dbeafe;color:#1e40af;border-color:#93c5fd}
+#srbox{margin-bottom:8px}
+.sr{padding:6px 8px;border-radius:6px;border:1px solid var(--color-border-tertiary);margin-bottom:3px;background:var(--color-background-secondary);font-size:11px;cursor:pointer}
+.sr strong{color:var(--color-text-primary)}
+.sr span{color:var(--color-text-secondary);margin-left:5px}
+.sr em{float:right;font-size:10px;color:var(--color-text-tertiary);font-style:normal}
+</style>
+
+<div id="app">
+<input id="searchbox" placeholder="Zoek naam, organisatie, zone, discipline..." oninput="search(this.value)">
+<div id="srbox"></div>
+
+<div id="navrow">
+<button class="nb on" onclick="tab(0,this)">1 · Internationaal</button>
+<button class="nb" onclick="tab(1,this)">2 · Federaal</button>
+<button class="nb" onclick="tab(2,this)">3 · Provinciaal</button>
+<button class="nb" onclick="tab(3,this)">4 · Gemeentelijk</button>
+<button class="nb" onclick="tab(4,this)">5 · Operationeel</button>
+<button class="nb" onclick="tab(5,this)">6 · D1 Brandweer</button>
+<button class="nb" onclick="tab(6,this)">7 · D2 Medisch</button>
+<button class="nb" onclick="tab(7,this)">8 · D3 Politie</button>
+<button class="nb" onclick="tab(8,this)">9 · D4 Logistiek</button>
+<button class="nb" onclick="tab(9,this)">10 · D5 Communicatie</button>
+</div>
+
+<!-- TAB 0: INTERNATIONAAL -->
+<div class="pane on" id="p0">
+<div class="stitle">Niveau 1 — Europees &amp; Internationaal</div>
+<div class="gl">NATO</div>
+<div class="g g3">
+<div class="c bl"><h4>Secretaris-Generaal NATO</h4><div class="nm">Mark Rutte (NL)</div><div class="sb">In functie: 1 okt 2024</div></div>
+<div class="c bl"><h4>SACEUR — Allied Command Operations</h4><div class="nm">Gen. Alexus G. Grynkewich (VS)</div><div class="sb">SHAPE Mons (BE) — 4 juli 2025</div></div>
+<div class="c bl"><h4>EADRCC — Rampencoördinatie</h4><div class="nm">Burcu San</div><div class="sb">Deputy Asst. SG Operations — NATO HQ Brussel</div></div>
+<div class="c bl"><h4>Belgische MilRep NATO</h4><div class="nm">Adm. Michel Hofman</div><div class="sb">Chef Defensie / Military Representative</div></div>
+<div class="c bl"><h4>DSACEUR — Deputy SACEUR</h4><div class="sb">Altijd Europees generaal — EU-missies</div></div>
+<div class="c bl"><h4>CIMIC</h4><div class="sb">Civil-Military Cooperation — SHAPE/ACO</div></div>
+<div class="c bl"><h4>HNS — Host Nation Support</h4><div class="sb">Art. 3 Noord-Atlantisch Verdrag</div></div>
+<div class="c bl"><h4>NCMP — Crisis Management Process</h4><div class="sb">NATO crisisprotocol</div></div>
+<div class="c bl"><h4>SHAPE — Supreme HQ Allied Powers Europe</h4><div class="sb">Casteau, Mons — Belgisch grondgebied</div></div>
+</div>
+<div class="gl">Europese Unie — DG ECHO / Civiele Bescherming</div>
+<div class="g g3">
+<div class="c te"><h4>EU-Commissaris Paraatheid &amp; Crisis</h4><div class="nm">Hadja Lahbib (BE/MR)</div><div class="sb">In functie: december 2024 — DG ECHO</div></div>
+<div class="c te"><h4>DG ECHO — Directeur-Generaal</h4><div class="nm">Maciej Popowski (PL)</div><div class="sb">In functie: 1 maart 2023</div></div>
+<div class="c te"><h4>ERCC</h4><div class="sb">Emergency Response Coordination Centre — 24/7</div></div>
+<div class="c te"><h4>rescEU</h4><div class="sb">EU strategische reserves — vliegtuigen, medisch, CBRN</div></div>
+<div class="c te"><h4>UCPM — EU Civil Protection Mechanism</h4><div class="sb">Activatie bij nationale rampen</div></div>
+<div class="c te"><h4>ECDC</h4><div class="nm">Dr. Pamela Rendi-Wagner (AT)</div><div class="sb">Directeur — 17 juni 2024 — Stockholm</div></div>
+<div class="c te"><h4>Europol</h4><div class="nm">Catherine De Bolle (BE)</div><div class="sb">Exec. Dir. — mandaat t/m 1 mei 2026 — Den Haag</div></div>
+<div class="c te"><h4>Frontex</h4><div class="nm">Hans Leijtens (NL)</div><div class="sb">Exec. Dir. — 1 maart 2023 — Warschau</div></div>
+<div class="c te"><h4>ENISA</h4><div class="nm">Juhan Lepassaar (EE)</div><div class="sb">Exec. Dir. — Athene / Brussel</div></div>
+<div class="c te"><h4>IPCR — Integrated Political Crisis Response</h4><div class="sb">EU politieke crisisrespons</div></div>
+<div class="c te"><h4>EU INTCEN</h4><div class="sb">EU Inlichtingen- en Situatiecentrum</div></div>
+<div class="c te"><h4>EDA — Europees Defensieagentschap</h4><div class="sb">Jiří Šedivý — Exec. Dir.</div></div>
+</div>
+<div class="gl">VN &amp; Internationale kaders</div>
+<div class="g g4">
+<div class="c gy"><h4>UNDRR / VN</h4><div class="nm">Mami Mizutori</div><div class="sb">Spec. Vertegenwoordiger rampenrisico</div></div>
+<div class="c gy"><h4>Sendai Framework 2015–2030</h4><div class="sb">VN rampenreductie</div></div>
+<div class="c gy"><h4>NIS2-richtlijn EU</h4><div class="sb">EU 2022/2555 — Cyberbeveiliging</div></div>
+<div class="c gy"><h4>CER-richtlijn</h4><div class="sb">EU 2022/2557 — Kritieke entiteiten</div></div>
+<div class="c gy"><h4>CBRN-actieplan EU</h4><div class="sb">Chem/Bio/Radio/Nucleair</div></div>
+<div class="c gy"><h4>EU CIP-richtlijn</h4><div class="sb">Kritieke infrastructuur</div></div>
+<div class="c gy"><h4>Verdrag van Prüm</h4><div class="sb">Politiesamenwerking EU</div></div>
+<div class="c gy"><h4>EU Cyber Solidarity Act 2025</h4><div class="sb">EU Cybercrisissreserve</div></div>
+</div>
+</div>
+
+<!-- TAB 1: FEDERAAL -->
+<div class="pane" id="p1">
+<div class="stitle">Niveau 2 — Federaal (Regering-De Wever I, februari 2025)</div>
+<div class="gl">Politiek gezag — Ministerraad</div>
+<div class="g g3">
+<div class="c pu"><h4>Premier — Voorzitter NVR</h4><div class="nm">Bart De Wever (N-VA)</div><div class="sb">In functie: februari 2025</div></div>
+<div class="c pu"><h4>Min. Veiligheid &amp; Binnenlandse Zaken</h4><div class="nm">Bernard Quintin (MR)</div><div class="sb">Beliris — toezicht NCCN / CCB / Fed. Politie</div></div>
+<div class="c pu"><h4>Min. Volksgezondheid &amp; Sociale Zaken</h4><div class="nm">Frank Vandenbroucke (Vooruit)</div><div class="sb">Vicepremier — gezondheidscrises</div></div>
+<div class="c pu"><h4>Min. Defensie &amp; Buitenlandse Handel</h4><div class="nm">Theo Francken (N-VA)</div><div class="sb">MILU — militaire crisissteun</div></div>
+<div class="c pu"><h4>Min. Justitie</h4><div class="nm">Annelies Verlinden (CD&amp;V)</div><div class="sb">Parket — Strafrecht</div></div>
+<div class="c pu"><h4>Min. Buitenlandse Zaken</h4><div class="nm">Maxime Prévot (Les Engagés)</div><div class="sb">Vicepremier — EU/NATO-liaison</div></div>
+</div>
+<div class="gl">NCCN — Nationaal Crisiscentrum (FOD Binnenlandse Zaken)</div>
+<div class="g g3">
+<div class="c pu"><h4>Directeur-Generaal</h4><div class="nm">Jack Hamande</div><div class="sb">KB 5 mei 2025 — in functie 1 juli 2025</div></div>
+<div class="c pu"><h4>Woordvoerder NL</h4><div class="nm">Dominique Maris</div><div class="sb">+32 471 76 37 04</div></div>
+<div class="c pu"><h4>Woordvoerder FR</h4><div class="nm">Pauline Remience</div><div class="sb">+32 471 76 36 88</div></div>
+<div class="c pu"><h4>ICT-SecOPs Directeur</h4><div class="nm">Philippe Smets</div><div class="sb">Paragon-veiligheidsportaal</div></div>
+<div class="c pu"><h4>Projectmanager Paragon</h4><div class="nm">Dominick Vansevenant</div><div class="sb">Nieuw Belgisch veiligheidsportaal</div></div>
+<div class="c gy"><h4>NPU — Noodplanningseenheid</h4><div class="sb">Federale noodplanning</div></div>
+<div class="c gy"><h4>BUUR R</h4><div class="sb">Bijstandsplannen federaal</div></div>
+<div class="c gy"><h4>DNPS</h4><div class="sb">Directie Noodplanning en Preventie</div></div>
+<div class="c am"><h4>DG PREV</h4><div class="sb">Risicoanalyse en preventie</div></div>
+<div class="c am"><h4>COFECO's</h4><div class="sb">Coördinatie disciplines D1–D5</div></div>
+<div class="c co"><h4>BBSPB</h4><div class="sb">Belgische Burgerbescherming</div></div>
+<div class="c te"><h4>Civiele Bescherming</h4><div class="sb">Mechelen &amp; Crisnée — zware middelen</div></div>
+</div>
+<div class="gl">Federale uitvoerende diensten</div>
+<div class="g g3">
+<div class="c bl"><h4>Federale Politie — Comm.-Generaal</h4><div class="nm">Marc De Mesmaeker</div><div class="sb">In functie: 2018 | DGJ · DGA · CIC · CGSU · DAH</div></div>
+<div class="c bl"><h4>Defensie — Chef Defensie (CHOD)</h4><div class="nm">Admiraal Michel Hofman</div><div class="sb">In functie: 2022 | MILU · NBCR-steun</div></div>
+<div class="c bl"><h4>Sciensano</h4><div class="nm">DG: Johan Neyts (viroloog)</div><div class="sb">Epidemiologie · Surveillance · Labo</div></div>
+<div class="c bl"><h4>FANC / AFCN</h4><div class="nm">DG: Frank Hardeman</div><div class="sb">Nucleair toezicht · Noodinterventie</div></div>
+<div class="c bl"><h4>CCB — Centre for Cybersecurity Belgium</h4><div class="nm">DG: Miguel De Bruycker</div><div class="sb">CERT.be · NIS2 · Incident response</div></div>
+<div class="c bl"><h4>VSSE — Staatsveiligheid</h4><div class="nm">Adm.-gen.: Frédéric Van Leeuw</div><div class="sb">Inlichtingen · Terrorisme · Spionage</div></div>
+<div class="c bl"><h4>ADIV / SGRS — Militaire inlichtingen</h4><div class="sb">Militaire veiligheid en contraspionage</div></div>
+<div class="c bl"><h4>OCAD — Coördinatieorgaan Dreigingsanalyse</h4><div class="sb">Rapporteert rechtstreeks aan premier</div></div>
+<div class="c bl"><h4>Federaal Parket</h4><div class="sb">Terrorisme · Georganiseerde misdaad</div></div>
+</div>
+<div class="gl">Federale plannen &amp; instrumenten</div>
+<div class="g g5">
+<div class="c am"><h4>BNIP</h4><div class="sb">Nat. Interventieplan</div></div>
+<div class="c am"><h4>BNP-D</h4><div class="sb">Bijz. noodplan/discipline</div></div>
+<div class="c am"><h4>ONRA</h4><div class="sb">Nat. Risicoanalyse</div></div>
+<div class="c am"><h4>CGCCR</h4><div class="sb">Crisiscentrum Regering</div></div>
+<div class="c am"><h4>Nucleair Noodplan</h4><div class="sb">FANC · KB 20 juli 2001</div></div>
+<div class="c am"><h4>IPCI</h4><div class="sb">Plan Infectieziekten</div></div>
+<div class="c am"><h4>CBRN-plan</h4><div class="sb">Federaal</div></div>
+<div class="c am"><h4>Cyberplan</h4><div class="sb">CCB · CERT.be</div></div>
+<div class="c am"><h4>BE-Alert</h4><div class="sb">Bevolkingsalarm</div></div>
+<div class="c am"><h4>Federaal Rampenplan</h4><div class="sb">KB 31/01/2003</div></div>
+</div>
+</div>
+
+<!-- TAB 2: PROVINCIAAL -->
+<div class="pane" id="p2">
+<div class="stitle">Niveau 3 — Provinciaal (Provinciale fase) — 10 provincies + Brussel</div>
+<div class="pb"><h3>🟢 Antwerpen — Gouverneur: Cathy Berx (CD&amp;V) — in functie: 2008 — Antwerpen</h3>
+<div class="zl"><span class="zt">Zone Antwerpen (ZANA)</span><span class="zt">Zone Rivierenland</span><span class="zt">Zone Kempen</span><span class="zt">Zone Rand</span><span class="zt">Zone Noord</span></div></div>
+<div class="pb"><h3>🟢 Oost-Vlaanderen — Gouverneur: Carina Van Cauter (Open Vld) — Gent</h3>
+<div class="zl"><span class="zt">Zone Gent</span><span class="zt">Brandweerzone Centrum</span><span class="zt">Brandweerzone Oost</span><span class="zt">HVZ Waasland</span><span class="zt">HVZ Zuid-Oost (Aalst)</span><span class="zt">BZ Vlaamse Ardennen</span></div></div>
+<div class="pb"><h3>🟢 West-Vlaanderen — Gouverneur: Carl Decaluwé (CD&amp;V) — in functie: 2012 — Brugge</h3>
+<div class="zl"><span class="zt">Zone 1 Brugge</span><span class="zt">Zone Midwest (Roeselare)</span><span class="zt">HVZ Fluvia</span><span class="zt">Brandweer Westhoek</span></div></div>
+<div class="pb"><h3>🟢 Vlaams-Brabant — Gouverneur: Jan Spooren (N-VA) — Leuven</h3>
+<div class="zl"><span class="zt">HVZ Vlaams-Brabant West (Halle-Vilvoorde)</span><span class="zt">HVZ Oost Vlaams-Brabant (Leuven)</span></div></div>
+<div class="pb"><h3>🟢 Limburg — Gouverneur: Jos Lantmeeters (CD&amp;V) — in functie: 1 sept 2020 — Hasselt</h3>
+<div class="zl"><span class="zt">HVZ Limburg Noord</span><span class="zt">HVZ Limburg Zuid</span><span class="zt">Zone 5 Limburg</span></div></div>
+<div class="pb"><h3>🔵 Brussel — Hoge Ambtenaar: Sophie Lavaux — in functie: 1 juli 2021</h3>
+<div class="zl"><span class="zt">DBDMH — Dienst Brandbestrijding en Dringende Medische Hulp (gewestelijk)</span></div></div>
+<div class="pb"><h3>🟠 Henegouwen — Gouverneur: Claude Durieux (PS) — in functie: 2004 — Bergen</h3>
+<div class="zl"><span class="zt">ZS Mons-Borinage</span><span class="zt">ZS Centre</span><span class="zt">ZS Hainaut-Est</span><span class="zt">ZS Wallonie Picarde</span><span class="zt">ZS Braine-l'Alleud</span></div></div>
+<div class="pb"><h3>🟠 Namen — Gouverneur: Denis Mathen (MR) — Namen</h3>
+<div class="zl"><span class="zt">ZS Namur-Capital</span><span class="zt">ZS Dinant</span><span class="zt">ZS Entre-Sambre-et-Meuse</span></div></div>
+<div class="pb"><h3>🟠 Luik — Gouverneur: Valérie Glatigny (MR) — in functie: 2024 — Luik</h3>
+<div class="zl"><span class="zt">ZS Liège</span><span class="zt">ZS Vesdre-Hoëgne &amp; Plateau</span><span class="zt">ZS Warche-Amblève-Lienne</span><span class="zt">ZS Hesbaye-Condroz</span><span class="zt">ZS Meuse-Hesbaye</span></div></div>
+<div class="pb"><h3>🟠 Luxemburg (BE) — Gouverneur: Olivier Schmidt (Les Engagés) — Aarlen</h3>
+<div class="zl"><span class="zt">ZS Luxembourg</span><span class="zt">ZS Semois-et-Lesse</span><span class="zt">ZS Ardenne Luxembourgeoise Centrale</span></div></div>
+<div class="pb"><h3>🟠 Waals-Brabant — Gouverneur: Gilles Mahieu — Waver</h3>
+<div class="zl"><span class="zt">ZS Brabant Wallon</span></div></div>
+<div class="gl">Provinciale structuren (identiek voor alle provincies)</div>
+<div class="g g3">
+<div class="c gr"><h4>Provinciale NPC</h4><div class="sb">Noodplanningscommissie</div></div>
+<div class="c gr"><h4>PCC — Prov. Coördinatiecomité</h4><div class="sb">Bestuurlijke coördinatie</div></div>
+<div class="c gr"><h4>Directeur Noodplanning</h4><div class="sb">Technische coördinatie</div></div>
+<div class="c gr"><h4>PNP — Provinciaal Noodplan</h4><div class="sb">KB 31/01/2003</div></div>
+<div class="c gr"><h4>BNIP-P</h4><div class="sb">Bijzonder interventieplan provinciaal</div></div>
+<div class="c gr"><h4>Provinciaal Crisiscentrum</h4><div class="sb">Actief bij provinciale fase</div></div>
+</div>
+</div>
+
+<!-- TAB 3: GEMEENTELIJK -->
+<div class="pane" id="p3">
+<div class="stitle">Niveau 4 — Gemeentelijk (Gemeentelijke fase)</div>
+<div class="gl">Bevoegd gezag &amp; lokale organen</div>
+<div class="g g3">
+<div class="c am"><h4>Burgemeester</h4><div class="sb">Bevoegd gezag gem. fase — Nieuwe Gemeentewet art. 135</div></div>
+<div class="c am"><h4>NPA — Noodplanningsambtenaar</h4><div class="sb">Coördineert gemeentelijk noodplan</div></div>
+<div class="c am"><h4>Lokaal CC</h4><div class="sb">Lokaal Coördinatiecentrum</div></div>
+<div class="c am"><h4>Zoneraad</h4><div class="sb">Alle burgemeesters van de HVZ = bestuur</div></div>
+<div class="c am"><h4>VVsG</h4><div class="sb">Vereniging Vlaamse Steden en Gemeenten</div></div>
+<div class="c am"><h4>OCMW / Sociale dienst</h4><div class="sb">Opvang en maatschappelijke hulp</div></div>
+</div>
+<div class="gl">Gemeentelijke plannen &amp; instrumenten</div>
+<div class="g g4">
+<div class="c gy"><h4>GNP</h4><div class="sb">Gemeentelijk Noodplan</div></div>
+<div class="c gy"><h4>Bijzondere gem. plannen</h4><div class="sb">Evenementen · Industrie · Infra</div></div>
+<div class="c gy"><h4>Lokale risicomatrix</h4><div class="sb">Risicoanalyse per gemeente</div></div>
+<div class="c gy"><h4>BE-Alert gem.</h4><div class="sb">Lokale toegang bevolkingsalarm</div></div>
+<div class="c gy"><h4>Vrijwilligersreserve</h4><div class="sb">Lokale steun bij rampen</div></div>
+<div class="c gy"><h4>Lokale PZ</h4><div class="sb">Politiezone — D3 eerste lijn</div></div>
+<div class="c gy"><h4>HVZ lokaal</h4><div class="sb">Hulpverleningszone — D1 eerste lijn</div></div>
+<div class="c gy"><h4>SIMEX / LIVEX</h4><div class="sb">Oefeningen en evaluatie</div></div>
+</div>
+</div>
+
+<!-- TAB 4: OPERATIONEEL -->
+<div class="pane" id="p4">
+<div class="stitle">Niveau 5 — Operationele Coördinatie</div>
+<div class="g g2">
+<div class="c co"><h4>Dir-CP-Ops</h4><div class="sb">Commandopost Operaties — coördineert D1–D5</div></div>
+<div class="c re"><h4>BCP — Bijzondere Commandopost</h4><div class="sb">Terreinbeheer — inzetcoördinatie</div></div>
+<div class="c gy"><h4>LOC — Lone Code</h4><div class="sb">Operationele communicatie ter plaatse</div></div>
+<div class="c pu"><h4>Crisiscel</h4><div class="sb">Burgemeester + NPA + adviseurs</div></div>
+</div>
+<div class="gl">Fasen &amp; escalatielogica</div>
+<div class="g g4">
+<div class="c am"><h4>Gemeentelijke fase</h4><div class="sb">Activatie door burgemeester</div></div>
+<div class="c gr"><h4>Provinciale fase</h4><div class="sb">Activatie door gouverneur</div></div>
+<div class="c pu"><h4>Federale fase</h4><div class="sb">Min. BZ / NCCN beslist</div></div>
+<div class="c gy"><h4>Afschaling &amp; Nazorg</h4><div class="sb">Herstel · Evaluatie · Lessons learned</div></div>
+</div>
+<div class="gl">Communicatiemiddelen op het terrein</div>
+<div class="g g3">
+<div class="c te"><h4>ASTRID — TETRA radiocommunicatie</h4><div class="sb">Alle hulpdiensten — versleuteld</div></div>
+<div class="c te"><h4>Noodcentrale 112 / 101</h4><div class="sb">Geïntegreerde meldkamer</div></div>
+<div class="c te"><h4>BE-Alert</h4><div class="sb">SMS · App · Sirenes</div></div>
+</div>
+</div>
+
+<!-- TAB 5: D1 BRANDWEER -->
+<div class="pane" id="p5">
+<div class="stitle">Discipline 1 — Brandweer, Redding &amp; Hulpverlening</div>
+<div class="gl">Terreinleiding &amp; federale actoren</div>
+<div class="g g3">
+<div class="c re"><h4>Dir-Brand</h4><div class="sb">Discipline-directeur D1 op het terrein</div></div>
+<div class="c re"><h4>Civiele Bescherming</h4><div class="sb">Mechelen &amp; Crisnée — zware middelen, USAR, CBRN</div></div>
+<div class="c re"><h4>USAR Belgium</h4><div class="sb">Urban Search &amp; Rescue</div></div>
+</div>
+<div class="gl">De 34 hulpverleningszones + DBDMH Brussel — per provincie</div>
+<div class="pb"><h3>🟢 Antwerpen (5 zones)</h3>
+<div class="zl"><span class="zt">Zone Antwerpen — ZANA</span><span class="zt">Zone Rivierenland</span><span class="zt">Zone Kempen</span><span class="zt">Zone Rand</span><span class="zt">Zone Noord</span></div></div>
+<div class="pb"><h3>🟢 Oost-Vlaanderen (6 zones)</h3>
+<div class="zl"><span class="zt">Zone Gent</span><span class="zt">Brandweerzone Centrum (Aalst-regio)</span><span class="zt">Brandweerzone Oost (Dendermonde-Lokeren)</span><span class="zt">HVZ Waasland (Sint-Niklaas)</span><span class="zt">HVZ Zuid-Oost (Aalst-Geraardsbergen)</span><span class="zt">BZ Vlaamse Ardennen (Oudenaarde)</span></div></div>
+<div class="pb"><h3>🟢 West-Vlaanderen (4 zones)</h3>
+<div class="zl"><span class="zt">Zone 1 (Brugge)</span><span class="zt">Zone Midwest (Roeselare-Tielt)</span><span class="zt">HVZ Fluvia (Ieper-Diksmuide)</span><span class="zt">Brandweer Westhoek (Veurne-De Panne)</span></div></div>
+<div class="pb"><h3>🟢 Vlaams-Brabant (2 zones)</h3>
+<div class="zl"><span class="zt">HVZ Vlaams-Brabant West (Halle-Vilvoorde)</span><span class="zt">HVZ Oost Vlaams-Brabant (Leuven-regio)</span></div></div>
+<div class="pb"><h3>🟢 Limburg (3 zones)</h3>
+<div class="zl"><span class="zt">HVZ Limburg Noord (Maasland)</span><span class="zt">HVZ Limburg Zuid (Hasselt-regio)</span><span class="zt">Zone 5 (Tongeren-Sint-Truiden)</span></div></div>
+<div class="pb"><h3>🔵 Brussel-Hoofdstad</h3>
+<div class="zl"><span class="zt">DBDMH — Dienst Brandbestrijding en Dringende Medische Hulp (gewestelijk)</span></div></div>
+<div class="pb"><h3>🟠 Henegouwen (5 zones)</h3>
+<div class="zl"><span class="zt">ZS Mons-Borinage</span><span class="zt">ZS Centre (La Louvière)</span><span class="zt">ZS Hainaut-Est (Charleroi)</span><span class="zt">ZS Wallonie Picarde (Tournai)</span><span class="zt">ZS Braine-l'Alleud</span></div></div>
+<div class="pb"><h3>🟠 Namen (3 zones)</h3>
+<div class="zl"><span class="zt">ZS Namur-Capital</span><span class="zt">ZS Dinant</span><span class="zt">ZS Entre-Sambre-et-Meuse (Philippeville)</span></div></div>
+<div class="pb"><h3>🟠 Luik (5 zones)</h3>
+<div class="zl"><span class="zt">ZS Liège</span><span class="zt">ZS Vesdre-Hoëgne &amp; Plateau (Verviers)</span><span class="zt">ZS Warche-Amblève-Lienne (Malmedy)</span><span class="zt">ZS Hesbaye-Condroz (Huy)</span><span class="zt">ZS Meuse-Hesbaye (Waremme)</span></div></div>
+<div class="pb"><h3>🟠 Luxemburg (3 zones)</h3>
+<div class="zl"><span class="zt">ZS Luxembourg (Aarlen)</span><span class="zt">ZS Semois-et-Lesse (Bastogne-Vielsalm)</span><span class="zt">ZS Ardenne Luxembourgeoise Centrale (Marche)</span></div></div>
+<div class="pb"><h3>🟠 Waals-Brabant (1 zone)</h3>
+<div class="zl"><span class="zt">ZS Brabant Wallon (Nijvel)</span></div></div>
+<div class="gl">Structuur van elke HVZ</div>
+<div class="g g3">
+<div class="c gy"><h4>Zoneraad</h4><div class="sb">Alle burgemeesters van de zone = bestuur</div></div>
+<div class="c gy"><h4>Zonecommandant (ZOCO)</h4><div class="sb">Operationele leiding — mandaat 6 jaar</div></div>
+<div class="c gy"><h4>Zonesecretariaat</h4><div class="sb">Administratie · Financiën · HR</div></div>
+<div class="c gy"><h4>Brandweerposten</h4><div class="sb">Gem. 6–12 per zone</div></div>
+<div class="c gy"><h4>100-ambulancedienst</h4><div class="sb">Medische eerstelijns hulpverlening</div></div>
+<div class="c gy"><h4>SAH — Snelste Adequate Hulp</h4><div class="sb">Dichtstbijzijnde eenheid — geen gem.-grenzen</div></div>
+</div>
+</div>
+
+<!-- TAB 6: D2 MEDISCH -->
+<div class="pane" id="p6">
+<div class="stitle">Discipline 2 — Medische, Sanitaire &amp; Psychosociale Hulpverlening</div>
+<div class="g g3">
+<div class="c co"><h4>Dir-Med</h4><div class="sb">Medisch directeur op het terrein — D2</div></div>
+<div class="c co"><h4>MUG / 100-centrale</h4><div class="sb">Dispatching · Medische regie</div></div>
+<div class="c co"><h4>Rode Kruis België</h4><div class="sb">Psychosociaal · Massaopvang · Bloed</div></div>
+<div class="c co"><h4>PSYCAP</h4><div class="sb">Psychosociale nazorg na rampen</div></div>
+<div class="c co"><h4>MHCP</h4><div class="sb">Ziekenhuisparaatheid · Massaslachtoffers</div></div>
+<div class="c co"><h4>Noodcentrale 112</h4><div class="sb">Geïntegreerde meldkamer</div></div>
+<div class="c co"><h4>Psychosociaal Rampenplan (PSP)</h4><div class="sb">Slachtoffers · Nabestaanden · Hulpverleners</div></div>
+<div class="c co"><h4>SMUR — Mobiele urgentiegroepen</h4><div class="sb">Medische interventies buiten ziekenhuis</div></div>
+<div class="c bl"><h4>Sciensano</h4><div class="nm">DG: Johan Neyts</div><div class="sb">Epidemiologie · Surveillance · Labonetwerk</div></div>
+</div>
+<div class="gl">Ziekenhuisnetwerken (referentienetwerken bij MHCP)</div>
+<div class="g g3">
+<div class="c gy"><h4>Locoregionale netwerken (25)</h4><div class="sb">Erkend door Min. Volksgezondheid</div></div>
+<div class="c gy"><h4>UZ Leuven</h4><div class="sb">Universitair ziekenhuis — trauma-referentie</div></div>
+<div class="c gy"><h4>UZA Antwerpen</h4><div class="sb">Universitair Ziekenhuis Antwerpen</div></div>
+<div class="c gy"><h4>CHU Liège</h4><div class="sb">Centre Hospitalier Universitaire de Liège</div></div>
+<div class="c gy"><h4>AZ Sint-Jan Brugge</h4><div class="sb">Netwerk West-Vlaanderen</div></div>
+<div class="c gy"><h4>Erasmus Ziekenhuis Brussel (ULB)</h4><div class="sb">Zuidelijk Brussels netwerk</div></div>
+</div>
+</div>
+
+<!-- TAB 7: D3 POLITIE -->
+<div class="pane" id="p7">
+<div class="stitle">Discipline 3 — Politie, Bewaking &amp; Verkeersbeheer</div>
+<div class="g g3">
+<div class="c bl"><h4>Dir-Pol</h4><div class="sb">Politiedirecteur terrein — D3</div></div>
+<div class="c bl"><h4>Federale Politie — Comm.-Gen.</h4><div class="nm">Marc De Mesmaeker</div><div class="sb">DGJ · DGA · CIC · CGSU · DAH</div></div>
+<div class="c bl"><h4>DirCo per arrondissement</h4><div class="sb">Directeur-Coördinator — 12 arr.</div></div>
+<div class="c bl"><h4>CIC — Coördinatie- en Informatiecentrum</h4><div class="sb">Per provincie — 24/7 operationeel</div></div>
+<div class="c bl"><h4>CGSU — Speciale Eenheden</h4><div class="sb">Terrorisme · Gijzeling · CBRN</div></div>
+<div class="c bl"><h4>DAH — Lucht- en Helikoptereenheid</h4><div class="sb">Helikopters — observatie en transport</div></div>
+<div class="c bl"><h4>189 Lokale politiezones (BE)</h4><div class="sb">Eerste lijn — perimeter · orde · verkeer</div></div>
+<div class="c bl"><h4>Federaal Parket</h4><div class="sb">Terrorisme · Georganiseerde misdaad</div></div>
+<div class="c bl"><h4>Verkeersbeheer &amp; evacuatieroutes</h4><div class="sb">Corridors · Rijverboden</div></div>
+</div>
+<div class="gl">Politiezones per gewest (voorbeelden)</div>
+<div class="g g3">
+<div class="c gy"><h4>PZ Antwerpen</h4><div class="sb">Korpschef: Serge Muyters</div></div>
+<div class="c gy"><h4>PZ Gent</h4><div class="sb">Korpschef: Unna Meeus</div></div>
+<div class="c gy"><h4>PZ Brugge</h4><div class="sb">Grootste PZ West-Vlaanderen</div></div>
+<div class="c gy"><h4>PZ Brussel-Noord (Schaarbeek)</h4><div class="sb">Korpschef: Olivier Slosse</div></div>
+<div class="c gy"><h4>PZ Hasselt-Herk-de-Stad (LRH)</h4><div class="sb">Grootste zone Limburg</div></div>
+<div class="c gy"><h4>PZ Liège</h4><div class="sb">Luiks politiekorps</div></div>
+</div>
+</div>
+
+<!-- TAB 8: D4 LOGISTIEK -->
+<div class="pane" id="p8">
+<div class="stitle">Discipline 4 — Logistieke Steun</div>
+<div class="g g3">
+<div class="c am"><h4>Dir-Log</h4><div class="sb">Logistiek directeur terrein — D4</div></div>
+<div class="c am"><h4>Defensie — MILU</h4><div class="nm">Chef Def.: Adm. Hofman</div><div class="sb">Militaire steun · Voertuigen · NBC</div></div>
+<div class="c am"><h4>Openbare Werken — AWV / Wallonie</h4><div class="sb">Weginfrastructuur</div></div>
+<div class="c am"><h4>Privésector</h4><div class="sb">Vervoer · Kranen · Materiaal</div></div>
+<div class="c am"><h4>Noodopvang</h4><div class="sb">Voedsel · Shelter · Evacuatiepunten</div></div>
+<div class="c am"><h4>Elia</h4><div class="sb">Elektriciteitsnetbeheerder — nationale nood</div></div>
+<div class="c am"><h4>Fluxys</h4><div class="sb">Gasnetwerk — industriële veiligheid</div></div>
+<div class="c am"><h4>Infrabel</h4><div class="sb">Spoorinfra · Treinen bij evacuaties</div></div>
+<div class="c am"><h4>Fluvius / Swde</h4><div class="sb">Water- en distributienetwerk</div></div>
+</div>
+</div>
+
+<!-- TAB 9: D5 COMMUNICATIE -->
+<div class="pane" id="p9">
+<div class="stitle">Discipline 5 — Informatie &amp; Communicatie</div>
+<div class="g g3">
+<div class="c te"><h4>Dir-Info</h4><div class="sb">Informatie-directeur terrein — D5</div></div>
+<div class="c te"><h4>BE-Alert</h4><div class="sb">Bevolkingsalarm · SMS · App · Sirenes</div></div>
+<div class="c te"><h4>ASTRID</h4><div class="sb">Radiocommunicatie hulpdiensten · TETRA</div></div>
+<div class="c te"><h4>Woordvoerder crisiscel</h4><div class="sb">Persbeleid · Persconferentie · Media</div></div>
+<div class="c te"><h4>Social media monitoring</h4><div class="sb">Desinformatie · Crisisinformatie online</div></div>
+<div class="c te"><h4>VRT / RTBF</h4><div class="sb">Publieke omroepen — verplichte uitzendingen</div></div>
+<div class="c te"><h4>NCCN — Paragon crisisportaal</h4><div class="nm">Projectmanager: Dominick Vansevenant</div><div class="sb">Nieuw veiligheidsportaal 2025</div></div>
+<div class="c te"><h4>112-noodcentrale</h4><div class="sb">Geïntegreerde meldkamer — oproepverwerking</div></div>
+<div class="c te"><h4>Crisiscommunicatiestrategie</h4><div class="sb">Instructies bevolking · Scenario's · Evacuatie</div></div>
+</div>
+</div>
+
+</div>
+
+<script>
+var panes = document.querySelectorAll('.pane');
+var btns = document.querySelectorAll('.nb');
+
+function tab(i, btn) {
+  panes.forEach(function(p){ p.classList.remove('on'); });
+  btns.forEach(function(b){ b.classList.remove('on'); });
+  panes[i].classList.add('on');
+  btn.classList.add('on');
+  document.getElementById('srbox').innerHTML = '';
+  document.getElementById('searchbox').value = '';
+}
+
+var db = [
+  {n:"Mark Rutte",r:"Secretaris-Generaal NATO",e:"NL — 1 okt 2024",l:"N1"},
+  {n:"Alexus G. Grynkewich",r:"SACEUR — Allied Command Operations",e:"SHAPE Mons — 4 juli 2025",l:"N1"},
+  {n:"Burcu San",r:"EADRCC — NATO rampencoördinatie",e:"Deputy Asst. SG Operations",l:"N1"},
+  {n:"Michel Hofman",r:"Chef Defensie — MilRep NATO",e:"Admiraal — 2022",l:"N1/N2"},
+  {n:"Hadja Lahbib",r:"EU-Commissaris Paraatheid & Crisis",e:"BE/MR — dec 2024",l:"N1"},
+  {n:"Maciej Popowski",r:"DG ECHO / ERCC / rescEU",e:"PL — 1 maart 2023",l:"N1"},
+  {n:"Pamela Rendi-Wagner",r:"Directeur ECDC",e:"AT — 17 juni 2024 — Stockholm",l:"N1"},
+  {n:"Catherine De Bolle",r:"Executive Director Europol",e:"BE — t/m 1 mei 2026",l:"N1"},
+  {n:"Hans Leijtens",r:"Executive Director Frontex",e:"NL — 1 maart 2023 — Warschau",l:"N1"},
+  {n:"Juhan Lepassaar",r:"Executive Director ENISA",e:"EE — Athene",l:"N1"},
+  {n:"Bart De Wever",r:"Premier — Voorzitter NVR",e:"N-VA — feb 2025",l:"N2"},
+  {n:"Bernard Quintin",r:"Min. Veiligheid & BZ",e:"MR — Beliris",l:"N2"},
+  {n:"Frank Vandenbroucke",r:"Min. Volksgezondheid",e:"Vooruit — Vicepremier",l:"N2"},
+  {n:"Theo Francken",r:"Min. Defensie",e:"N-VA",l:"N2"},
+  {n:"Annelies Verlinden",r:"Min. Justitie",e:"CD&V",l:"N2"},
+  {n:"Maxime Prévot",r:"Min. Buitenlandse Zaken",e:"Les Engagés",l:"N2"},
+  {n:"Jack Hamande",r:"Directeur-Generaal NCCN",e:"KB 5 mei 2025 — 1 juli 2025",l:"N2"},
+  {n:"Dominique Maris",r:"Woordvoerder NCCN (NL)",e:"+32 471 76 37 04",l:"N2"},
+  {n:"Pauline Remience",r:"Woordvoerder NCCN (FR)",e:"+32 471 76 36 88",l:"N2"},
+  {n:"Philippe Smets",r:"ICT-SecOPs Directeur NCCN",e:"Paragon-project",l:"N2"},
+  {n:"Dominick Vansevenant",r:"Projectmanager Paragon NCCN",e:"Veiligheidsportaal",l:"N2"},
+  {n:"Marc De Mesmaeker",r:"Commissaris-Generaal Federale Politie",e:"in functie 2018",l:"N2"},
+  {n:"Johan Neyts",r:"DG Sciensano",e:"Viroloog — epidemiologie",l:"N2"},
+  {n:"Frank Hardeman",r:"DG FANC/AFCN",e:"Nucleair toezicht",l:"N2"},
+  {n:"Miguel De Bruycker",r:"DG CCB",e:"Cybersecurity — CERT.be",l:"N2"},
+  {n:"Frédéric Van Leeuw",r:"Administrateur-Generaal VSSE",e:"Staatsveiligheid",l:"N2"},
+  {n:"Cathy Berx",r:"Gouverneur Antwerpen",e:"CD&V — 2008",l:"N3"},
+  {n:"Carina Van Cauter",r:"Gouverneur Oost-Vlaanderen",e:"Open Vld",l:"N3"},
+  {n:"Carl Decaluwé",r:"Gouverneur West-Vlaanderen",e:"CD&V — 2012",l:"N3"},
+  {n:"Jan Spooren",r:"Gouverneur Vlaams-Brabant",e:"N-VA",l:"N3"},
+  {n:"Jos Lantmeeters",r:"Gouverneur Limburg",e:"CD&V — 1 sept 2020",l:"N3"},
+  {n:"Sophie Lavaux",r:"Hoge Ambtenaar Brussel-Hoofdstad",e:"1 juli 2021",l:"N3"},
+  {n:"Claude Durieux",r:"Gouverneur Henegouwen",e:"PS — 2004",l:"N3"},
+  {n:"Denis Mathen",r:"Gouverneur Namen",e:"MR",l:"N3"},
+  {n:"Valérie Glatigny",r:"Gouverneur Luik",e:"MR — 2024",l:"N3"},
+  {n:"Olivier Schmidt",r:"Gouverneur Luxemburg (BE)",e:"Les Engagés",l:"N3"},
+  {n:"Gilles Mahieu",r:"Gouverneur Waals-Brabant",e:"Waver",l:"N3"},
+  {n:"Serge Muyters",r:"Korpschef PZ Antwerpen",e:"",l:"N3"},
+  {n:"Unna Meeus",r:"Korpschef PZ Gent",e:"",l:"N3"},
+  {n:"Olivier Slosse",r:"Korpschef PZ Brussel-Noord",e:"Schaarbeek",l:"N3"},
+];
+
+function search(q) {
+  var box = document.getElementById('srbox');
+  if (!q || q.trim().length < 2) { box.innerHTML = ''; return; }
+  var lq = q.toLowerCase();
+  var found = db.filter(function(d){
+    return d.n.toLowerCase().indexOf(lq) >= 0 ||
+           d.r.toLowerCase().indexOf(lq) >= 0 ||
+           d.e.toLowerCase().indexOf(lq) >= 0 ||
+           d.l.toLowerCase().indexOf(lq) >= 0;
+  });
+  if (!found.length) {
+    box.innerHTML = '<div class="sr">Geen resultaten gevonden voor "'+q+'"</div>';
+    return;
+  }
+  box.innerHTML = found.slice(0,12).map(function(d){
+    return '<div class="sr"><strong>'+d.n+'</strong><span>'+d.r+'</span><span style="font-size:10px;color:var(--color-text-tertiary);margin-left:4px">'+d.e+'</span><em>'+d.l+'</em></div>';
+  }).join('');
+}
+</script>
